@@ -82,6 +82,12 @@ impl MixerDeviceSink {
         let _ = self._stream.play();
     }
 
+    /// The cpal stream the sink plays on, for what rodio does not wrap, such as a host's own
+    /// calls on it.
+    pub fn cpal_stream(&self) -> &cpal::Stream {
+        &self._stream
+    }
+
     /// Access the sink's config.
     pub fn config(&self) -> &DeviceSinkConfig {
         &self.config
